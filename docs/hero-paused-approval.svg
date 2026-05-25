@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" width="1800" height="1000" role="img" aria-label="OpsPilot dashboard hero placeholder — paused for human approval screenshot pending">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="rgba(245,158,11,0.18)"/>
+      <stop offset="100%" stop-color="rgba(245,158,11,0)"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1800" height="1000" fill="url(#bgGrad)"/>
+  <rect width="1800" height="1000" fill="url(#glow)"/>
+
+  <!-- frame -->
+  <rect x="60" y="60" width="1680" height="880" rx="20" ry="20"
+        fill="#0b1220" stroke="rgba(245,158,11,0.35)" stroke-width="2"/>
+
+  <!-- header strip -->
+  <rect x="60" y="60" width="1680" height="70" rx="20" ry="20" fill="rgba(245,158,11,0.10)"/>
+  <rect x="60" y="110" width="1680" height="20" fill="rgba(245,158,11,0.10)"/>
+  <circle cx="120" cy="95" r="14" fill="rgba(245,158,11,0.35)"/>
+  <text x="148" y="103" fill="#fde68a" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto"
+        font-size="18" font-weight="600" letter-spacing="3">HUMAN APPROVAL REQUIRED · RUN PAUSED</text>
+  <text x="1690" y="103" fill="rgba(253,230,138,0.7)" font-family="ui-sans-serif,system-ui,-apple-system"
+        font-size="14" text-anchor="end">decision logged immutably · default timeout 1h</text>
+
+  <!-- logo + title -->
+  <rect x="100" y="180" width="56" height="56" rx="12" fill="url(#logoGrad)"/>
+  <text x="128" y="220" text-anchor="middle" fill="#fff" font-family="ui-sans-serif,system-ui"
+        font-size="32" font-weight="700">O</text>
+  <text x="180" y="215" fill="#f1f5f9" font-family="ui-sans-serif,system-ui"
+        font-size="36" font-weight="700">OpsPilot</text>
+  <text x="180" y="248" fill="#94a3b8" font-family="ui-sans-serif,system-ui"
+        font-size="16">AI agents that pause for human approval before production actions</text>
+
+  <!-- proposed action -->
+  <text x="100" y="330" fill="#94a3b8" font-family="ui-sans-serif,system-ui"
+        font-size="13" letter-spacing="1.5">PROPOSED ACTION</text>
+  <text x="100" y="375" fill="#f1f5f9" font-family="ui-sans-serif,system-ui"
+        font-size="32" font-weight="600">Restart pgbouncer connection pool on prod-db-1</text>
+  <text x="100" y="408" fill="#94a3b8" font-family="ui-sans-serif,system-ui"
+        font-size="16">AI agent paused before executing a production action.</text>
+
+  <!-- risk score box -->
+  <rect x="1340" y="290" width="320" height="180" rx="12"
+        fill="rgba(76,5,25,0.4)" stroke="rgba(244,63,94,0.4)" stroke-width="2"/>
+  <text x="1500" y="325" text-anchor="middle" fill="#94a3b8"
+        font-family="ui-sans-serif,system-ui" font-size="13" letter-spacing="1.5">RISK SCORE</text>
+  <text x="1500" y="410" text-anchor="middle" fill="#fecdd3"
+        font-family="ui-sans-serif,system-ui" font-size="92" font-weight="700">72<tspan
+        fill="#64748b" font-size="32" font-weight="500">/100</tspan></text>
+  <text x="1500" y="445" text-anchor="middle" fill="#fda4af"
+        font-family="ui-sans-serif,system-ui" font-size="14" font-weight="600"
+        letter-spacing="3">HIGH RISK</text>
+
+  <!-- two columns: why risky / alternatives -->
+  <text x="100" y="490" fill="#64748b" font-family="ui-sans-serif,system-ui"
+        font-size="12" letter-spacing="1.5">WHY THIS IS RISKY</text>
+  <text x="100" y="520" fill="#cbd5e1" font-family="ui-sans-serif,system-ui" font-size="16">· Targets a production database host.</text>
+  <text x="100" y="546" fill="#cbd5e1" font-family="ui-sans-serif,system-ui" font-size="16">· Brief connection interruption (~3s) will surface as transient 5xx.</text>
+  <text x="100" y="572" fill="#cbd5e1" font-family="ui-sans-serif,system-ui" font-size="16">· Rollback is non-trivial mid-restart.</text>
+
+  <text x="780" y="490" fill="#64748b" font-family="ui-sans-serif,system-ui"
+        font-size="12" letter-spacing="1.5">ALTERNATIVES</text>
+  <text x="780" y="520" fill="#cbd5e1" font-family="ui-sans-serif,system-ui" font-size="16">· Wait 5 minutes to see if CPU self-recovers.</text>
+  <text x="780" y="546" fill="#cbd5e1" font-family="ui-sans-serif,system-ui" font-size="16">· Drain traffic to the replica first, then restart primary.</text>
+
+  <!-- payload preview -->
+  <rect x="100" y="610" width="1560" height="120" rx="8" fill="#020617" stroke="rgba(148,163,184,0.15)"/>
+  <text x="120" y="640" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo" font-size="14">{</text>
+  <text x="140" y="664" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo" font-size="14">"target": "prod-db-1",</text>
+  <text x="140" y="686" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo" font-size="14">"operation": "pgbouncer.pool.restart",</text>
+  <text x="140" y="708" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo" font-size="14">"estimatedDowntimeSeconds": 3</text>
+  <text x="120" y="730" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo" font-size="14">}</text>
+
+  <!-- buttons -->
+  <rect x="100" y="770" width="760" height="74" rx="10" fill="#10b981"/>
+  <text x="480" y="817" text-anchor="middle" fill="#022c22" font-family="ui-sans-serif,system-ui"
+        font-size="22" font-weight="700">✓  Approve action</text>
+
+  <rect x="880" y="770" width="780" height="74" rx="10"
+        fill="rgba(76,5,25,0.35)" stroke="rgba(244,63,94,0.5)" stroke-width="2"/>
+  <text x="1270" y="817" text-anchor="middle" fill="#fecdd3" font-family="ui-sans-serif,system-ui"
+        font-size="22" font-weight="600">✗  Reject</text>
+
+  <!-- footer note -->
+  <text x="900" y="912" text-anchor="middle" fill="#475569"
+        font-family="ui-sans-serif,system-ui" font-size="13" font-style="italic">
+    placeholder · replace with the recorded screenshot at docs/hero-paused-approval.png
+  </text>
+</svg>

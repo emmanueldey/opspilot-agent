@@ -6,8 +6,9 @@ A demoable AI agent operating system for ops teams. Multi-step LLM workflows
 run as a deterministic state machine, with human-in-the-loop approval gates
 on high-risk actions and an immutable audit trail behind every decision.
 
+<!-- Swap the src to docs/hero-paused-approval.png once the real screenshot is recorded — see docs/README.md -->
 <p align="center">
-  <img src="docs/hero-paused-approval.png" alt="OpsPilot dashboard with the AI agent paused for human approval before a production action — risk score, reasoning, and alternatives shown alongside Approve and Reject buttons" width="900">
+  <img src="docs/hero-paused-approval.svg" alt="OpsPilot dashboard with the AI agent paused for human approval before a production action — risk score, reasoning, and alternatives shown alongside Approve and Reject buttons" width="900">
 </p>
 
 <sub>Built with Next.js 14 · TypeScript (strict) · Tailwind · SQLite · Server-Sent Events</sub>
